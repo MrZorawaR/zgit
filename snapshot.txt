@@ -1,0 +1,4 @@
+C:\Users\zoraw\Desktop\DSA\stack\basics.cpp|a9773fde654a0571a7e85c6575531209e0da6fe66dbaeb678a90ae7b5762f07e
+C:\Users\zoraw\Desktop\DSA\stack\basics.exe|12ace489538f8d3cc783f6d91daa6ca49c3eba7e01ce829f1ca384383e51a16e
+C:\Users\zoraw\Desktop\DSA\stack\ngl.cpp|54c8f7e8298b6a59af8ba3cdc8d6c07d563fb6cfc32110ebaa42490cffad8825
+C:\Users\zoraw\Desktop\DSA\stack\ngl.exe|c08adb16dcadf1547e58c50f02226e02d88e85d746e280989720970096bc62c3
