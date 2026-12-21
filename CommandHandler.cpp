@@ -355,6 +355,7 @@ bool RestoreSelectedCommit(
     }
     catch (const exception &e)
     {
+        fs::remove(fs::path(metadataPath)/"restore.pending");
         cout << "Restore preparation failed: "
              << e.what() << '\n';
 
@@ -495,6 +496,7 @@ bool RestoreSelectedCommit(
             filesystem::exists(backupPath))
         {
             filesystem::remove_all(backupPath);
+            fs::remove(fs::path(metadataPath)/"restore.pending");
         }
 
         return false;

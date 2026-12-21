@@ -1,3 +1,4 @@
+#include "FileHasher.h"
 #include "Runtime.h"
 using namespace runtime;
 // CommitStorage.cpp
@@ -63,7 +64,7 @@ bool CommitStorage::SaveCommit(
     require(SnapshotStorage::Save(tmp,snapshot),"Cannot write snapshot");
     writeText(pending,to_string(nextId));
     publish(tmp,dest,false);
-    writeText(meta(metadataPath,nextId),to_string(nextId)+"\n"+message+"\n"+author+"\n"+timestamp+"\n");
+    writeText(meta(metadataPath,nextId),to_string(nextId)+"\n"+message+"\n"+author+"\n"+timestamp+"\n"+FileHasher::SHA256(dest.string())+"\n");
     writeText(fs::path(metadataPath)/"index.txt","");
     fs::remove(pending);
     fields=commitFields(nextId,message,author,timestamp);
@@ -116,6 +117,11 @@ bool CommitStorage::LoadCommitSnapshot(
         return false;
     }
 
+    ifstream metadata(metadataFile);
+    string line;
+    for(int i=0;i<4;++i) require(bool(getline(metadata,line)),"Incomplete metadata");
+    if(getline(metadata,line))
+        require(FileHasher::SHA256(snapshotPath.string())==line,"Snapshot checksum mismatch for commit "+to_string(commitId));
     // Load the snapshot.
     if (!SnapshotStorage::Load(
             snapshotPath.string(), snapshot))

@@ -1,3 +1,4 @@
+#include "Runtime.h"
 
 #include <iostream>
 #include <string>
@@ -594,7 +595,7 @@ void ShowLineDiff(const string &metadataPath)
 
 // Main program
 
-#include "Runtime.h"
+
 int main(int argc,char *argv[])
 {
     using namespace runtime;

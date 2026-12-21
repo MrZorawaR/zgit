@@ -1,3 +1,4 @@
+#include "FileHasher.h"
 #pragma once
 #include <filesystem>
 #include <fstream>
@@ -7,7 +8,10 @@
 #include <set>
 #include <iostream>
 #include <algorithm>
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 namespace runtime {
 namespace fs=std::filesystem;
@@ -111,7 +115,14 @@ inline int history(fs::path d){
         ifstream in(meta(d,id));
         string a,b,c,t,extra;
         require(getline(in,a)&&getline(in,b)&&getline(in,c)&&getline(in,t)&&a==to_string(id)&&
-                !b.empty()&&!c.empty()&&t.size()==19&&!getline(in,extra),"Invalid metadata for commit "+to_string(id));
+                !b.empty()&&!c.empty()&&t.size()==19,"Invalid metadata for commit "+to_string(id));
+        if(getline(in,extra)){
+            require(hashValid(extra) && !in.bad(),"Invalid snapshot checksum");
+            string trailing;
+            require(!getline(in,trailing),"Unexpected commit metadata");
+        }else{
+            require(snapshot(d,id)!=snap(d,id),"Missing snapshot checksum");
+        }
     }
     return last;
 }
